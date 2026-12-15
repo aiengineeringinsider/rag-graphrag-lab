@@ -1,0 +1,8 @@
+{"id": "g01", "question": "How long do I have to report water damage?", "reference_answer": "Within 60 days of discovery.", "relevant": ["water-damage-policy#Claim deadline"], "query_class": "factual"}
+{"id": "g02", "question": "Is damage from a failed sump pump covered?", "reference_answer": "Only with the Sump Pump Endorsement HD-212.", "relevant": ["water-damage-policy#What is not covered"], "query_class": "factual"}
+{"id": "g03", "question": "Up to what amount can an adjuster approve a payment?", "reference_answer": "25,000 EUR.", "relevant": ["claims-handling-guide#Payment authority"], "query_class": "factual"}
+{"id": "g04", "question": "When is an on-site inspection required for a property claim?", "reference_answer": "Above an estimated 10,000 EUR.", "relevant": ["claims-handling-guide#Inspection"], "query_class": "factual"}
+{"id": "g05", "question": "How many roadside call-outs do policyholders get per year?", "reference_answer": "Four.", "relevant": ["roadside-assistance#Services"], "query_class": "factual"}
+{"id": "g06", "question": "How long are Halden Assist chat transcripts retained?", "reference_answer": "90 days unless attached to a claim file.", "relevant": ["data-retention-policy#Chat transcripts"], "query_class": "factual"}
+{"id": "g07", "question": "How long are closed claim files kept?", "reference_answer": "Seven years after closure.", "relevant": ["data-retention-policy#Claim records"], "query_class": "factual"}
+{"id": "g08", "question": "Does Halden cover earthquake damage to a holiday home in Portugal?", "reference_answer": null, "relevant": [], "query_class": "unanswerable"}

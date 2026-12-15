@@ -23,8 +23,8 @@ understanding, hybrid retrieval, reranking, context engineering, grounded genera
 structured output, conversational and agentic RAG, evaluation, testing, security,
 observability, deployment, and GraphRAG at scale.
 
-Every code listing in the book is cut from this repository, and a parity check fails
-the build if the two ever drift apart. What you read is what runs.
+Every code listing in the book comes from this repository, so the code you read in
+the book is the code that runs here.
 
 ## Contents
 
@@ -46,7 +46,6 @@ the build if the two ever drift apart. What you read is what runs.
 - [Testing](#testing)
 - [Deployment](#deployment)
 - [Observability](#observability)
-- [Book parity](#book-parity)
 - [Extending raglab](#extending-raglab)
 - [Engineering standards](#engineering-standards)
 - [Troubleshooting](#troubleshooting)
@@ -137,7 +136,7 @@ reranker), and run the full quality suite:
 
 ```bash
 streamlit run apps/playground.py
-make check            # ruff, mypy --strict, unit tests, book parity
+make check            # ruff, mypy --strict, unit tests
 ```
 
 > With no `.env` file, raglab uses the offline `fake` chat model and `hash`
@@ -608,7 +607,6 @@ hidden by an average. The set includes an unanswerable case to keep abstention h
 | Lint, format, types | CI `test` job | any `ruff` or `mypy --strict` finding |
 | Unit and contract tests | CI `test` job | any failure |
 | Retrieval regression | CI `rag-regression` job | recall@k below 0.8 or MRR below 0.6 on the golden set |
-| Book parity | `make parity` | any listing in the book differs from its region in `src/` |
 
 The `evaluation` package goes further: precision, recall, hit rate, MRR, MAP, and NDCG;
 context precision and recall; claim-level faithfulness, where a failed judge returns
@@ -667,31 +665,6 @@ request, retrieval-failure and LLM-error monitors, cache hit rates, and feedback
 analytics. Logs are structured JSON outside `dev`, and the log line for each answer
 carries its `request_id` and per-stage timings (`condense`, `retrieve`, `context`,
 `generate`).
-
-## Book parity
-
-Code shown in the book is marked in the source:
-
-```python
-# region book: ch09-weighted-rrf
-def weighted_rrf(...):
-    ...
-# endregion
-```
-
-Each listing in the book records where it came from with a comment such as
-`% raglab: src/raglab/retrieval/fusion.py#ch09-weighted-rrf`. The parity checker
-extracts every region (and whole files such as SQL and YAML) and compares it with the
-listing:
-
-```bash
-python scripts/check_book_parity.py                 # defaults to ../ebook-v2
-python scripts/check_book_parity.py path/to/book    # or point it anywhere
-# 271 listings checked, 0 out of sync
-```
-
-If you change a region, regenerate the book listings or the check fails. That is the
-point.
 
 ## Extending raglab
 

@@ -1,0 +1,71 @@
+# CI/CD pipeline: lint, type-check and unit tests, a RAG quality gate on the
+# golden set, then build, staging, and a gated production canary (Chapter 20).
+
+name: raglab-ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: mypy src/raglab
+      - run: pytest -q -m "not integration"
+
+  rag-regression:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e .
+      # Golden set scored against the configured provider, then the quality gate (Ch 17).
+      - run: raglab eval evals/golden.jsonl --corpus evals/corpus --min-recall 0.8 --min-mrr 0.6
+        env:
+          RAGLAB_LLM__PROVIDER: ${{ vars.RAGLAB_LLM_PROVIDER }}
+          RAGLAB_LLM__MODEL: ${{ vars.RAGLAB_LLM_MODEL }}
+          RAGLAB_LLM__API_KEY: ${{ secrets.RAGLAB_LLM_API_KEY }}
+
+  build:
+    if: github.ref == 'refs/heads/main'
+    needs: rag-regression
+    runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.meta.outputs.image }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - uses: aws-actions/amazon-ecr-login@v2
+      - id: meta
+        run: echo "image=${{ vars.ECR_REPO }}:${{ github.sha }}" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with: {push: true, tags: "${{ steps.meta.outputs.image }}"}
+
+  deploy-staging:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - run: echo "deploy ${{ needs.build.outputs.image }} to staging, then run smoke tests"
+
+  deploy-production:
+    needs: [build, deploy-staging]
+    runs-on: ubuntu-latest
+    environment: production        # requires an approval in the repository settings
+    steps:
+      - run: echo "start canary of ${{ needs.build.outputs.image }}"
