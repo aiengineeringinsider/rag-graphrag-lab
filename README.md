@@ -27,9 +27,6 @@ Every code listing in the book comes from this repository, so the code you read 
 the book is the code that runs here.
 
 ## Contents
-
-- [Why this repository exists](#why-this-repository-exists)
-- [Highlights](#highlights)
 - [Quick start (offline, two minutes)](#quick-start-offline-two-minutes)
 - [Configuration](#configuration)
 - [Choosing a model provider](#choosing-a-model-provider)
@@ -47,7 +44,6 @@ the book is the code that runs here.
 - [Deployment](#deployment)
 - [Observability](#observability)
 - [Extending raglab](#extending-raglab)
-- [Engineering standards](#engineering-standards)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
 - [License](#license)
@@ -659,19 +655,6 @@ exactly what to install.
 | `eval` | RAGAS, DeepEval, LangSmith, Arize Phoenix |
 | `demo` | Streamlit |
 | `all` / `dev` | everything for production / the development toolchain |
-
-## Engineering standards
-
-- **Typing:** `mypy --strict` on all of `src/`, Python 3.11+ syntax, no implicit `Any`.
-- **Linting:** `ruff` with pycodestyle, pyflakes, isort, bugbear, pyupgrade, pylint,
-  naming, simplify, comprehensions, pytest style, return checks, and tidy imports, at
-  line length 92, with `ruff format` for formatting.
-- **Design:** small modules with one responsibility, dependency injection through
-  protocols, keyword-only arguments for tuning knobs, immutable dataclasses for values,
-  explicit error types in `core.errors`, and no global state.
-- **Secrets:** never in code or logs, `SecretStr` in settings, and `.env` is
-  git-ignored.
-- **Tests:** deterministic, offline, and fast. Every bug fix lands with a test.
 
 ## Troubleshooting
 
