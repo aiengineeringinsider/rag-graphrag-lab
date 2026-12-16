@@ -52,48 +52,6 @@ the book is the code that runs here.
 - [Contributing](#contributing)
 - [License](#license)
 
-## Why this repository exists
-
-Most RAG tutorials stop at "embed, retrieve, prompt". Production systems fail in the
-places those tutorials skip: stale documents, chunk boundaries that split the answer,
-retrieval that looks right but ranks the wrong passage first, models that answer
-confidently without evidence, tenants that can see each other's data, and costs that
-nobody measured. `raglab` shows how each of those failures is engineered away, with
-code small enough to read and strict enough to ship.
-
-| You are | Use raglab to |
-| --- | --- |
-| Preparing for RAG or GraphRAG system design interviews | Run every design decision you will be asked to defend, and read the tests as worked answers |
-| An engineer building a RAG product | Lift modules (hybrid retrieval, citation validation, tenant-scoped pgvector, eval gates) into your own service |
-| A team lead or architect | Use the layout, CI gates, and security model as a reference architecture |
-
-## Highlights
-
-- **Provider-agnostic.** One configuration drives any OpenAI-compatible endpoint
-  (OpenAI, vLLM, LM Studio, a self-hosted gateway), Anthropic, or a local
-  sentence-transformers model. No vendor SDKs: every provider speaks HTTP through
-  `httpx`, with timeouts, retries, and error mapping in one place.
-- **Runs offline.** Deterministic fake chat models and hash embeddings let the tests,
-  the CLI, and the Streamlit playground run with no API key, no GPU, and no Docker.
-- **Answers that refuse to guess.** The generation pipeline enforces three gates in
-  code: a retrieval score floor, an explicit abstention token, and sentence-level
-  citation validation with one regeneration before it gives up.
-- **Multi-tenant by construction.** Access scope comes only from verified JWT claims,
-  and PostgreSQL row-level security enforces tenant and ACL filters a second time in
-  the database.
-- **Measured, not assumed.** A golden set and a retrieval regression gate run in CI on
-  every pull request. The evaluation package adds ranking metrics, claim-level
-  faithfulness, LLM judges with agreement statistics, and pairwise comparison.
-- **GraphRAG from first principles.** Extraction with gleaning, entity resolution,
-  Louvain and Leiden written from scratch, hierarchical community reports, and local,
-  global, dynamic, and DRIFT search.
-- **Production shape.** A FastAPI service with health and readiness probes, a
-  multi-stage non-root Docker image, Kubernetes manifests with autoscaling and a
-  disruption budget, Terraform, Prometheus alerts, a circuit breaker, and a
-  degradation ladder.
-- **Strictly typed and linted.** `mypy --strict` and a broad `ruff` rule set are clean
-  across about 190 modules, and 219 tests run in a few seconds.
-
 ## Quick start (offline, two minutes)
 
 Requirements: Python 3.11 or newer. Nothing else.
